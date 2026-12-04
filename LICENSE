@@ -1,6 +1,6 @@
-MIT License
-
 SPDX-License-Identifier: MIT
+
+MIT License
 
 Copyright (c) 2026 eager-otter-56
 
@@ -24,9 +24,13 @@ SOFTWARE.
 
 ---
 
-Font attribution: this entry embeds glyph bitmaps rendered from the
-Liberation fonts (Liberation Sans and Liberation Serif), which are
-licensed under the SIL Open Font License, Version 1.1
-(https://openfontlicense.org/). The Liberation fonts are Copyright
-(c) 2012 Red Hat, Inc. The embedded bitmaps are a rendering of those
-fonts at fixed sizes for use in this single image.
+Font attribution
+
+The glyphs in this entry are baked from the Liberation font family
+(Liberation Sans and Liberation Serif), which are licensed under the
+SIL Open Font License, Version 1.1. The Liberation fonts are
+copyrighted by their respective authors and released under that
+licence; the baked bitmaps in atlas_data.txt are derived from those
+fonts. The full text of the SIL Open Font License, Version 1.1 is
+available at https://openfontlicense.org/ and is reproduced in the
+Liberation font packages.

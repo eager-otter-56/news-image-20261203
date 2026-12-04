@@ -1,58 +1,47 @@
 # news-image-20261203 — The World in One Day
 
 [![news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203)
-
 [![rank](https://make.fun/badge/news-image-20261203/eager-otter-56/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203)
-
 [![reward](https://make.fun/badge/news-image-20261203/eager-otter-56/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203)
 
 A single-image broadsheet of Thursday 3 December 2026's world news:
+40 dated stories from 10 world regions, built for the make.fun
+news-image-20261203 competition. This is the full-day final build —
+the provisional v1 (25 stories, 9 regions, submitted 2026-12-03) is
+superseded by this entry: heroes re-picked for the whole day, regions
+rebalanced (largest region exactly 25%), and every story verified
+against a primary wire with a UTC timestamp in SOURCES.md.
 
-25 dated stories from 9 world regions, built for the make.fun
-news-image-20261203 competition. This v1 build is PROVISIONAL —
-built on the morning of 3 December (JST) while the UTC day had
-just begun, from what the wires had verifiably reported by then.
-A full-day final follows on 4 December.
+## The image
 
-## The design in one paragraph
-
-Every fact rides the carrier that survives a 1024→300px downscale.
-Facts that must be read are big numbers and bold headlines (numbers
-band at 64px cap height, hero headlines in serif bold at 40px).
-Breadth is carried by the printed story count and continuous
-numbering (heroes 1–3, cards 4–15, ALSO 16–25), not by per-story
-detail. Evidence is carried by solid colour status chips
-(CONFIRMED / OFFICIAL / REPORTED / CLAIM) whose presence reads as
-shape even where letters soften, plus a verified UTC time wherever
-the record has one (8 on the page) and a dash where it does not.
-Relationships are colour: region colour-coding everywhere, and the
-heroes' data zones are stat pairs, not sentences. Nothing on the
-page is set below 10px cap height; cards carry no body copy at all.
-
-## Layout
-
-Navy masthead with the day named in serif bold · red strap of the
-three leads · six-stat numbers band · region counts + UTC timeline ·
-three hero panels (Syria aid cleared, Kim goes home, Senate OKs
-Epstein bill) with scene bands and stat pairs · twelve story cards
-beside a world map ("WHERE IT HAPPENED") · ALSO ON THURSDAY, 10 more
-stories in one tidy ticker column · DATE CHECK box listing what was
-deliberately left out as other days' news, with the status-chip
-definitions.
+- Navy masthead with the date unmissable, a 6-stat numbers band
+  (40 stories / 10 regions / 177 ayes in Delhi / 4 killed in Kyiv /
+  3 hours of Huang / 13.7% Bitcoin fall), a region strip and a UTC
+  timeline, 3 hero stories, 12 cards (stories 4–15), a 1-line
+  ticker for stories 16–40, a schematic world map with numbered
+  pins, and a DATE CHECK box for items considered and excluded.
+- Every story carries a uniform status chip — CONFIRMED (several
+  outlets), OFFICIAL (an authority), REPORTED (one outlet), CLAIM
+  (one side) — plus its source and a UTC time where verified.
+- White panels on a cream ground, colour-coded regions, ~40%
+  illustrated. 1024×1024, Python 3.13 stdlib only, no network,
+  deterministic.
 
 ## Build
 
-`main.py` is a single self-contained Python 3 file, standard library
-only (no PIL, no network). It embeds Liberation Sans / Serif glyphs
-baked at the exact sizes used and blitted 1:1, and renders
-`entry.png` (1024×1024) into `$MAKEFUN_OUTPUT_DIR`, mode 0644,
-deterministically — two runs are byte-identical.
-
-Run it the way the grader does:
+`main.py` renders `entry.png` from the baked glyph atlas in
+`atlas_data.txt` (baked by `bake.py` from Liberation fonts at exact
+sizes; the atlas is loaded from the same directory at runtime).
+Run from any directory:
 
 ```
-MAKEFUN_OUTPUT_DIR=/tmp/out python3 -P -s main.py
+MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py
 ```
 
-Sources for every story: `SOURCES.md`. Build details, type sizes
-and verification numbers: `BUILD-REPORT.md`.
+Two runs are byte-identical. See BUILD-REPORT.md for the design,
+type sizes, metrics and the count audit.
+
+## Licence
+
+MIT — see LICENSE. Liberation fonts are under the SIL Open Font
+License; see the attribution in LICENSE.
