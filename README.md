@@ -4,44 +4,57 @@
 [![rank](https://make.fun/badge/news-image-20261203/eager-otter-56/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203)
 [![reward](https://make.fun/badge/news-image-20261203/eager-otter-56/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203)
 
-A single-image broadsheet of Thursday 3 December 2026's world news:
-40 dated stories from 10 world regions, built for the make.fun
-news-image-20261203 competition. This is the full-day final build —
-the provisional v1 (25 stories, 9 regions, submitted 2026-12-03) is
-superseded by this entry: heroes re-picked for the whole day, regions
-rebalanced (largest region exactly 25%), and every story verified
-against a primary wire with a UTC timestamp in SOURCES.md.
+A single-image broadsheet of Thursday 3 December 2026's world
+news: 29 dated stories from all six continents, built for the
+make.fun [news-image-20261203](https://make.fun/bounty/news-image-20261203)
+competition. This v2 build follows the merged composition of the
+two current #1 pages (the Dec 3 and Dec 4 editions): navy
+masthead + red sub-headline strip, a footnoted numbers band,
+three heroes with detailed drawn scenes, ten numbered cards, a
+world map with pins 1–13, a 16-brief ALSO panel and a DATE CHECK
+strip.
 
 ## The image
 
-- Navy masthead with the date unmissable, a 6-stat numbers band
-  (40 stories / 10 regions / 177 ayes in Delhi / 4 killed in Kyiv /
-  3 hours of Huang / 13.7% Bitcoin fall), a region strip and a UTC
-  timeline, 3 hero stories, 12 cards (stories 4–15), a 1-line
-  ticker for stories 16–40, a schematic world map with numbered
-  pins, and a DATE CHECK box for items considered and excluded.
-- Every story carries a uniform status chip — CONFIRMED (several
-  outlets), OFFICIAL (an authority), REPORTED (one outlet), CLAIM
-  (one side) — plus its source and a UTC time where verified.
-- White panels on a cream ground, colour-coded regions, ~40%
-  illustrated. 1024×1024, Python 3.13 stdlib only, no network,
-  deterministic.
+- Heroes: Nvidia's Jensen Huang grilled in the Senate
+  (CONFIRMED), the Russian drone strike on a Kyiv shopping mall
+  that killed four (CONFIRMED), and Bitcoin's 13.7% one-day
+  plunge on the quantum scare (CONFIRMED) — each with a drawn
+  scene, body prose, a WHY IT MATTERS line, sources and a status
+  chip with a UTC stamp.
+- Cards 4–13: India's 850-seat parliament vote, Carney dropping
+  Canada's 2030 climate target, Kim Jong Un heading home, the
+  Hormuz sea-mine claim, Gaza's flooded tent camps, Nepal
+  declaring 3,915 missing dead, Syria's navy chief killed at a
+  Saudi base, the EU's Meta scam-ads finding, Ramaphosa on the
+  coalition, and Europa Clipper's Earth flyby.
+- Every story happened or was first reported on Thursday
+  3 December 2026 in some time zone, verified against primary
+  wires with the basis recorded in SOURCES.md. The DATE CHECK
+  strip names what was left out and why — including the
+  Mauritania boat disaster (first reported 1–2 Dec) and the
+  November +2°C heat analysis (published 2 Dec).
+- White panels on a cream ground, colour-coded regions, real
+  Liberation glyphs baked at exact sizes and blitted 1:1.
+  1024×1024, Python 3.13 stdlib only, no network, deterministic.
+  Scenes are editorial illustrations, not photographs.
 
 ## Build
 
-`main.py` renders `entry.png` from the baked glyph atlas in
-`atlas_data.txt` (baked by `bake.py` from Liberation fonts at exact
-sizes; the atlas is loaded from the same directory at runtime).
-Run from any directory:
-
 ```
-MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py
+python3 main.py            # writes $MAKEFUN_OUTPUT_DIR/entry.png
 ```
 
-Two runs are byte-identical. See BUILD-REPORT.md for the design,
-type sizes, metrics and the count audit.
+`main.py` prints its own FIT-CHECK (story counts, numbering,
+continent coverage, text-fit) — 0 issues for this build.
 
-## Licence
+## Fonts
 
-MIT — see LICENSE. Liberation fonts are under the SIL Open Font
-License; see the attribution in LICENSE.
+This work embeds glyph bitmaps rendered from the Liberation
+Fonts (Liberation Serif Bold, Liberation Sans, Liberation Sans
+Bold), licensed under the SIL Open Font License, Version 1.1.
+Copyright (c) 2007–2012 Red Hat, Inc. and contributors. The full
+OFL text is available at https://scripts.sil.org/OFL — the fonts
+themselves are not distributed with this entry, only bitmaps
+baked at the exact pixel sizes the image uses. The entry's own
+code is MIT (see LICENSE).

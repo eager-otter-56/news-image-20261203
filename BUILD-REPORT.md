@@ -1,90 +1,80 @@
-# BUILD-REPORT — news-image-20261203, full-day final
+# Build report — news-image-20261203 v2 (winners'-composition remodel)
 
-## Result
+Built 2026-12-04 in work-v2/, LOCAL ONLY (no publish, bundle or
+submit — the parent drives those).
 
-- `entry.png`: 60,648 B, sha256
-  `8f56f9b3c1924d6fa0a2b3c84aa1c5b93203053d8555ec778be7a59eeb88256a`
-- Determinism: two runs from a neutral cwd are byte-identical.
-- FIT-CHECK: 0 issues (no headline wraps past 2 lines, all counts audit).
-- Metrics: colourful@300 **22.99%** (gate 12–28%), dark@full **37.85%**
-  (gate ≥10%).
-- 300px QA: date, numbers band, all 3 hero headlines, card headlines,
-  ticker, map and DATE CHECK all legible; structure reads at judge size.
-- Content: **40 stories / 10 regions**. Heroes: (1) Huang grilled —
-  Senate hearing, chips-smuggled admission, 15:00 UTC; (2) Kyiv mall
-  strike, 4 killed, 3rd straight day, 06:50 UTC; (3) Bitcoin −13.7%,
-  worst day since FTX, NSA quantum warning, 10:30 UTC.
+## What it is
 
-## Counts audit (all true, all in SOURCES.md)
+A remodel of the Dec-3 edition in the merged composition of the
+two current #1 pages (Dec 3: ade-alam; Dec 4: voryxis): navy
+masthead + red sub-headline strip, footnoted "THURSDAY IN
+NUMBERS" band, 3 heroes with detailed drawn scenes + WHY IT
+MATTERS lines, 10 numbered cards, a world map with pins 1–13
+audited against story locations, a 16-brief ALSO panel, a DATE
+CHECK strip, footer + chip key. 29 stories (13 mains + 16 ALSO)
+across all six continents.
 
-- Regions: N Amer 10, Europe 8, Mid East 6, SE Asia 4, S Asia 2,
-  Lat Am 3, Africa 3, Oceania 1, Global 2, E Asia 1 = 40.
-  Largest region exactly 25.0% (v1 was N Amer 7/25 = 28%).
-- Numbers band: 40 dated stories, 10 world regions, 177 ayes
-  (India delimitation bill, 177–65), 4 killed in Kyiv, 3 hours of
-  Huang, 13.7% Bitcoin fall — each verified to a wire.
-- Timeline (UTC): 06:50 Kyiv, 09:16 Delhi, 10:30 Bitcoin low,
-  15:00 Huang, 17:00 Senate, 17:32 Syria, 20:07 Trump, 22:54 Brazil.
-- DATE CHECK: 8 excluded items with reason tags (7 OTHER DAY,
-  1 NOT YET); 4 more record-only in SOURCES.md. Per-item dates live
-  in SOURCES.md; the image shows the item + reason tag.
+## Content and dating
 
-## Design (NI29 v6, unchanged)
+- Heroes re-verified by this builder against primary wires
+  (Reuters / Al Jazeera / AP / Interfax / NASA / EC; see
+  SOURCES.md for the per-story UTC basis): Huang's Senate
+  Banking Committee grilling (15:00 UTC), the Kyiv Oasis mall
+  strike, 4 killed (~06:50 UTC), Bitcoin −13.7% (19:15 UTC
+  print).
+- Note: the hearing was the Senate **Banking** Committee (the
+  brief said Commerce; the wires are unambiguous — Banking,
+  chair Tim Scott).
+- **Mauritania boat disaster: EXCLUDED to DATE CHECK.** First
+  reported 1–2 Dec (Reuters 1 Dec; IOM statement datelined
+  Dakar/Geneva 2 Dec). The only 3 Dec development found is a
+  Xinhua item (Nouakchott, Dec. 3) reporting the Mauritanian
+  coast guard had no confirmed information of a sinking — a
+  denial about a 1–2 Dec story, not a 3 Dec event.
+- Spain's parliament vote (29 Nov) → DATE CHECK, as briefed.
+- November +2.05°C heat analysis → DATE CHECK: the Copernicus
+  preliminary data were analysed by AFP and published 2 Dec, so
+  under the strict rule it is not a 3 Dec main (the Dec-3 #1
+  page runs it as a hero; we do not). The genuinely-3-Dec WMO
+  El Niño statement runs as ALSO brief 20.
+- StarHub–Ensign sale: announced Friday 4 Dec (Reuters) — not
+  carried at all.
+- Two chips carry a date instead of a clock time (Hormuz CLAIM,
+  Nepal OFFICIAL): the wires published no UTC clock time for
+  either, and no time is invented anywhere on the page.
 
-High contrast × picture-first × colour: navy masthead, red numerals,
-colour-coded regions, numbered-pin map, white panels on cream ground
-(EDGE RULE), left tall hero panel, top stories big, cards densely
-illustrated (~40%). Five GLM judge-debrief prescriptions applied:
-(1) numbers band kept; (2) uniform status chip (CONFIRMED green /
-OFFICIAL blue / REPORTED amber / CLAIM red) + UTC time on EVERY story;
-(3) stated counts exactly true; (4) ALSO as a strict 1-line ticker
-(number, time-or-dash, chip, headline, source); (5) DATE CHECK v2
-with reason tags.
+## Verification (all measured, this builder)
 
-## Type
+- entry.png: 161,154 bytes, sha256
+  3abb91357de2b1008e07bb9785a6ec9048a55ae9be790a3cdd372808a5876561,
+  1024×1024, mode 0644.
+- Deterministic: two server-form runs (python3 -P -s, neutral
+  cwd) byte-identical; the work-v2 copy matches both.
+- FIT-CHECK: 0 issues (29 = 13 + 16; numbering 1–13 continuous;
+  numbers-band refs all point at real stories; every headline /
+  body / WHY / source row measured against its box with the same
+  glyph metrics the renderer uses; continent set = all six).
+- Metrics: colourful@300 = 25.97% (gate 12–28%); dark@full =
+  16.88% (gate ≥10%).
+- 300px QA (viewed): masthead date, all six numbers-band stats
+  and all three hero headlines legible; heroes/cards/map/ALSO/
+  DATE CHECK all read. Full-size view: scenes, pins and chips
+  clean; pin positions audited against the lon/lat table in
+  SOURCES.md (pins 1/5 and 4/9 sit close — Washington/Ottawa and
+  Delhi/Kathmandu are genuinely close; every pin is on its
+  story's place).
 
-Real Liberation glyphs baked at exact sizes and blitted 1:1
-(`bake.py` → `atlas_data.txt`, 18 lines of 2,000-char base64).
-Sans body; serif bold only for the masthead date and hero headlines.
-Sizes: masthead date SE45, hero headlines SE40, card headlines SB19,
-section titles SB15, body/labels SB13/SR13, chips SB12, ticker SR12,
-numbers-band numerals SB64 (digits, 66px cap height). Nothing below
-10px cap height. No hand-drawn stroke fonts, no downscaled atlases.
+## Engineering notes
 
-## What changed vs v1 — and why it is better
-
-- 25 → 40 stories, 9 → 10 regions; the full UTC day is covered, not
-  just the morning the provisional was built from.
-- Heroes re-picked for the full day: v1's heroes (Senate Epstein
-  bill, Syria aid, Kim goes home) are demoted to cards 4–6, and the
-  three biggest full-day stories lead instead — the Huang hearing
-  outcome, the Kyiv mall strike, and Bitcoin's −13.7% day.
-- Balance fixed: N Amer 28% → 25%, and the new stories spread across
-  SE Asia, Lat Am, Africa and Oceania (v1 had no Oceania story).
-- Layout bugs found by full-size inspection and fixed: masthead date
-  (807px) no longer collides with the counts (counts moved to the
-  kicker row); numbers band reordered so 177 and 13.7 no longer touch
-  and 13.7 is white like the others; hero bodies shortened to one
-  measured line and stats shortened to fit the 316px panel; card
-  geometry re-spaced (scene 20px, headlines at +26/+47, chip at +67,
-  time now positioned from the measured chip width); map pins
-  re-spread to match the schematic continents; DATE CHECK restructured
-  to 2 cols × 4 rows with the chip key on the title line.
-- Honest judgement: better than v1 on content (breadth, balance,
-  full-day heroes) and on layout (every overlap found at full size is
-  fixed, all QA gates pass). Two small trade-offs vs v1: the DATE
-  CHECK chip key on the image names the four statuses without their
-  full definitions (definitions are in SOURCES.md), and DATE CHECK
-  items show the reason tag but not the item's date on the image
-  (dates are in SOURCES.md). Neither affects any counted story.
-  Dev win rate is not quoted as expected standing — it flatters.
-
-## Build notes
-
-- `main.py` is fresh-authored for this edition (no prior edition's
-  code was read). Python 3.13 stdlib only, no network, writes
-  `$MAKEFUN_OUTPUT_DIR/entry.png` mode 0644.
-- The atlas payload lives in `atlas_data.txt` (loaded from the
-  script's own directory) because a single giant write truncated an
-  earlier builder's output. `bake.py` is build-time only and is not
-  part of the runtime entry.
+- Python 3.13 stdlib only, no PIL, no network in main.py. Text
+  is real Liberation glyphs baked locally at the exact sizes
+  used (bake_atlas.py, a build tool that is not part of the
+  entry) and embedded as zlib+base85 alpha atlases; main.py
+  blits them 1:1 — no hand-drawn fonts, no downscaled atlases.
+- LICENSE is pure MIT text; the Liberation OFL attribution
+  lives in README.md (an appended attribution in LICENSE failed
+  the OSI check on the sibling Dec-4 build).
+- Layout discipline learned from the sibling builds: hero
+  bodies ≤2 lines and card bodies ≤2 lines at the chosen sizes,
+  card sources on their own row above the chip — all enforced by
+  the in-program FIT-CHECK rather than by eye.
