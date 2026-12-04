@@ -286,7 +286,7 @@ def draw_tag(cv, x_right, y, text):
 # because the wires published no clock time (see SOURCES.md) — no
 # time is invented anywhere on this page.
 HEROES = [
-    dict(num=1, kicker="US · TECH", tag="3-HOUR GRILLING",
+    dict(num=1, kicker="US · TECH", tag="3-HOUR GRILLING", hlw=295,
          headline="Huang grilled: Nvidia chips 'are being smuggled' to China",
          body="Nvidia's chief admitted to senators that computers with "
               "his chips are being smuggled into China.",
@@ -300,7 +300,7 @@ HEROES = [
          why="Daylight strikes on civilian hubs are now a pattern over Kyiv.",
          sources="REUTERS · KYIV INDEPENDENT", status="CONFIRMED",
          stamp="06:50 UTC", scene="kyiv", pin=(30.5, 50.4)),
-    dict(num=3, kicker="GLOBAL · MARKETS", tag="−13.7% IN A DAY",
+    dict(num=3, kicker="GLOBAL · MARKETS", tag="−13.7%", hlw=285,
          headline="Bitcoin plunges 13.7% in a day on quantum scare",
          body="Bitcoin slid to $51,500, a two-year low, after the NSA's "
               "post-quantum warning won Big Tech backing.",
@@ -396,12 +396,12 @@ ALSO = [
     ("MYANMAR", "UN seeks evidence after Myanmar airstrikes", "DVB"),
     ("US GIVING", "Americans gave $4.4bn on GivingTuesday", "AP"),
     ("OBITUARY", "Maceo Parker, Brown's saxophonist, dies 83", "AP"),
-    ("CHESS", "Gukesh held to draw by Sindarov in Game 7", "MYKHEL"),
+    ("CHESS", "Gukesh held to draw by Sindarov in Game 7", "MYKHEL (INDIA)"),
     ("MIDDLE EAST", "Israel, India to resume trade talks", "REUTERS"),
 ]
 
 DATECHECK = ("Buffett dies at 96 (1 Dec) · Mauritania boat disaster "
-             "first reported 1–2 Dec · Spain parliament vote (29 Nov) · "
+             "(first reported 1–2 Dec) · Spain parliament vote (29 Nov) · "
              "November +2°C analysis (2 Dec) · RBI decision (4 Dec, "
              "not yet held)")
 
@@ -915,7 +915,7 @@ def fit_check():
                 + 3 > 144:
             issues.append(f"stat too wide: {stat}")
     for s in HEROES:
-        if len(wrap(s["headline"], "serif25", 300)) > 3:
+        if len(wrap(s["headline"], "serif25", s.get("hlw", 300))) > 3:
             issues.append(f"hero {s['num']} headline >3 lines")
         if len(wrap(s["body"], "sans11", 300)) > 2:
             issues.append(f"hero {s['num']} body >2 lines")
@@ -973,7 +973,7 @@ def draw_hero(cv, s, x, y):
     draw_tag(cv, x + w - 9, y + 100, s["tag"])
     draw_text(cv, x + 12, y + 132, s["kicker"], "sansb10", RED)
     hl = draw_wrapped(cv, x + 12, y + 146, s["headline"], "serif25",
-                      INK, 300, 28, 3)
+                      INK, s.get("hlw", 300), 28, 3)
     by = y + 146 + 28 * hl + 6
     draw_wrapped(cv, x + 12, by, s["body"], "sans11", INK, 300, 14, 2)
     wy = by + 14 * len(wrap(s["body"], "sans11", 300)) + 5
@@ -1012,9 +1012,16 @@ def build():
     cv.rect(0, 0, W, 96, NAVY)
     draw_text(cv, 24, 10, "THE WORLD IN ONE DAY", "sansb13", GOLD)
     draw_text_right(cv, 1000, 12,
-                    "29 SOURCED STORIES · 13 DRAWN SCENES · 16 IN BRIEF"
+                    "29 SOURCED STORIES · 13 DRAWN SCENES · 16 BRIEFS"
                     " · ALL TIMES UTC", "sansb11", WHITE)
     draw_text(cv, 22, 27, "Thursday 3 December 2026", "serif60", WHITE)
+    draw_text_right(cv, 1000, 36, "STATUS CHIPS", "sansb9", GOLD)
+    draw_text_right(cv, 1000, 50,
+                    "CONFIRMED 2+ outlets · OFFICIAL agency or data",
+                    "sans9", WHITE)
+    draw_text_right(cv, 1000, 64,
+                    "REPORTED single outlet · CLAIM one side's word",
+                    "sans9", WHITE)
     # red sub-headline strip
     cv.rect(0, 96, W, 27, RED)
     draw_text(cv, 24, 102,
@@ -1026,6 +1033,8 @@ def build():
     panel(cv, MX, 129, CW, 62)
     draw_text(cv, 24, 140, "THURSDAY", "sansb10", RED)
     draw_text(cv, 24, 153, "IN NUMBERS", "sansb10", RED)
+    draw_text(cv, 24, 166, "superscript =", "sans9", GREY)
+    draw_text(cv, 24, 178, "story number", "sans9", GREY)
     for i, (stat, ref, cap) in enumerate(NUMBERS):
         sx = 120 + i * 146
         draw_text(cv, sx, 136, stat, "sansb30", NAVY)
@@ -1048,7 +1057,7 @@ def build():
     draw_map(cv, MX + 10, by + 22, 310, 62, HEROES + CARDS)
     draw_wrapped(cv, MX + 10, by + 88,
                  "Pins match stories 1–13. Pin 3 marks a global "
-                 "market story; pin 13 the Atlantic flyby.",
+                 "market story; pin 13, the Atlantic flyby.",
                  "sans9", GREY, 310, 10, 2)
     panel(cv, 354, by, 658, 108)
     draw_text(cv, 366, by + 6, "ALSO ON THURSDAY 3 DECEMBER",

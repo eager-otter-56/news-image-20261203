@@ -78,3 +78,93 @@ across all six continents.
   bodies ≤2 lines and card bodies ≤2 lines at the chosen sizes,
   card sources on their own row above the chip — all enforced by
   the in-program FIT-CHECK rather than by eye.
+
+## FIX-UP (2026-12-04, post-submission, LOCAL ONLY — not submitted)
+
+An external AI review of the entry image (items ①–⑪) was worked
+through item by item against main.py, SOURCES.md and the actual
+render. Micro-edits only: no block moved, no story or hero
+changed, composition untouched. The reviewer had read a
+downscaled render of TWO images (ours + another entrant's), and
+several items describe the other page or are misreads.
+
+- ① FIXED — Numbers-band superscripts are story numbers by
+  design; a two-line micro-legend ("superscript = / story
+  number", sans9 grey) now sits in the band's existing label
+  cell under "IN NUMBERS". No block shifted.
+- ② PARTLY FIXED / PARTLY NOT REAL — Caption punctuation fixed:
+  "pin 13 the Atlantic flyby" → "pin 13, the Atlantic flyby".
+  The Hormuz pin is NOT off its place: pin 7 (the reviewer
+  called it ⑧; our 8 is Gaza) sits at the audited strait
+  coordinates (56.3, 26.6). It only *looks* inland because the
+  schematic draws Eurasia as one land blob with no Gulf
+  coastline; no truthful nudge exists. The European "cluster"
+  (pins 2 Kyiv / 11 Brussels, with 8 Gaza / 10 Saudi nearby) is
+  likewise genuine geography on a 310×62 schematic — every pin
+  verified at its SOURCES lon/lat; moving them would falsify
+  positions.
+- ③ NOT REAL — No swap: the ALSO tuple is ("AFRICA", "41
+  elephants die of suspected thirst", "MANILA TIMES"), matching
+  SOURCES item 23 (a Botswana story reported by the Manila
+  Times). The OCEANIA row (PNG / Bougainville / PINA) is
+  separately correct, and sources are right-aligned per row.
+- ④ NOT REAL — The page carries exactly one magnitude: M5.4
+  (USGS) for the Çorum quake. No M5.3 exists anywhere in the
+  page data, and there is no Australian quake on this page
+  (that is the other entrant's image). AFAD's M5.5 is recorded
+  in SOURCES; the page consistently uses the USGS value.
+- ⑤ FIXED — A compact STATUS CHIPS key (same wording as the
+  footer key) now sits in the masthead's existing right-side
+  whitespace, right-aligned at x=1000, clear of the date
+  (which ends at x≈727; the key starts at x≈793). Footer key
+  retained; nothing moved.
+- ⑥ FIXED (micro only) — Hero 3's scene tag "−13.7% IN A DAY"
+  → "−13.7%", removing one of the three "in a day" repeats
+  (strip + headline keep theirs). Hero selection and emphasis
+  unchanged — rebalancing those would alter the composition.
+- ⑦ PARTLY NOT REAL / PARTLY FIXED — There is no duplicated
+  date: the masthead date appears once ("THURSDAY / IN
+  NUMBERS" is the numbers band's label, not a second date).
+  The unclear "16 IN BRIEF" in the count line is now
+  "16 BRIEFS" — same line, same size.
+- ⑧ NOT REAL — Every scene tag is drawn by one function at one
+  anchor (bottom-right of the scene: heroes x+w−9, y+100 of a
+  122-tall scene; cards x+w−7, y+27 of a 46-tall scene).
+  Verified uniform on the full-size render; no stray tag found.
+- ⑨ FIXED — Per-hero wrap widths (new optional "hlw", also
+  used by FIT-CHECK): hero 1 at 295 wraps "Huang grilled:
+  Nvidia / chips 'are being smuggled' / to China" (no line ends
+  on "to"); hero 3 at 285 wraps "Bitcoin plunges 13.7% in /
+  a day on quantum scare" (no line ends on "in a"). Wording and
+  facts unchanged.
+- ⑩ FIXED — EXCLUDED-strip annotations unified to one
+  parenthesised scheme ("Mauritania boat disaster (first
+  reported 1–2 Dec)"); item separators were already "·"
+  throughout (the "—" sits inside the strip's heading label,
+  not between items). "MYKHEL" → "MYKHEL (INDIA)" in the ALSO
+  chess row (measured fit 290 ≤ 316).
+- ⑪ SKIPPED-BY-CONSTRAINT — Recolouring the kickers / strip /
+  EXCLUDED label would alter the design, which the user
+  forbade. (For the record, the CLAIM chip is purple, not red;
+  the red elements are the strip, kickers and EXCLUDED label.)
+
+No factual correction was needed, so SOURCES.md is unchanged.
+
+Re-verification after the fix-up (all measured):
+- entry.png: 164,764 bytes, sha256
+  574a45716d02f810cdf77933134512a6407ec39669584c543767bf29a5a8a4dd,
+  1024×1024, mode 0644.
+- Deterministic: two server-form runs (python3 -P -s, neutral
+  cwd) byte-identical; the work-v2 copy matches both.
+- FIT-CHECK: 0 issues (29 = 13 + 16; counts/numbering audit
+  unchanged).
+- Metrics (local saturation/luminance approximation):
+  colourful@300 = 23.77% (gate 12–28%); dark@full = 21.42%
+  (gate ≥10%).
+- 300px QA (viewed): date, numbers band with the new legend,
+  all three hero headlines legible. Full-size views of every
+  changed area (masthead key, band legend, hero 1 + hero 3
+  wraps and tag, map caption, ALSO chess row, EXCLUDED strip)
+  all clean.
+- NOT published, NOT bundled, NOT submitted — local edits only,
+  per the user's instruction.
